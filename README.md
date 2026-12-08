@@ -1,6 +1,6 @@
 # Zufallsbremsung im Zellraum – Regel 184 und Nagel-Schreckenberg (Streamlit-Demo)
 
-Die App bekommt die Adresse `https://sebastianhanisch-nagel-schreckenberg-demo.streamlit.app/`; das Repository gehört zu `github.com/sebastianhanisch-net/nagel-schreckenberg-demo`.
+**[→ Demo live ausprobieren](https://sebastianhanisch-nagel-schreckenberg-demo.streamlit.app/)**; das Repository gehört zu `github.com/sebastianhanisch-net/nagel-schreckenberg-demo`.
 
 Stück 4 der Linie **zellularautomaten** in der „Konzepte“-Reihe für die Website „Sebastian Hanisch – Operations Research und Machine Learning“. Vehikel ist ein **Ring** aus Zellen mit
 Fahrzeugen, die gleichzeitig (parallel) aktualisiert werden: **Regel 184** (ein Fahrzeug fährt eine Zelle, wenn die nächste frei ist) und das **Nagel-Schreckenberg-Modell** (NaSch: beschleunigen,
@@ -18,7 +18,7 @@ und sagt bei jeder Zahl, unter welchen Voraussetzungen sie gilt.
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
-Der Plan (`PLAN-04-verkehr.md`) enthielt Vormessungen mit dem Generator PCG64; im Bau ist alles mit SplitMix64 neu gemessen (zwei Zufalls-Seed-Mengen A und B, getrennt vom Abstimmen der Regler).
+Der Plan (`PLAN-04-verkehr.md`) enthielt Vormessungen mit dem Generator PCG64; im Bau ist alles mit SplitMix64 neu gemessen (meist zwei Zufalls-Seed-Mengen A und B, getrennt vom Abstimmen der Regler; Ausnahmen unter „Ehrliche Grenzen“).
 Die Kernbotschaft hält; geändert haben sich diese Zahlen:
 
 * **Ringlänge (Experiment 4):** Bei L = 800 liegt der Fluss in allen fünf Zellen und beiden Mengen innerhalb 1,5 % des Wertes bei L = 3200 (Plan: innerhalb 1,1 %); bei L = 400 bis zu 6,2 % (Plan: 5,8 %). Das Kriterium „innerhalb 2 %“ hält bei L = 800 weiterhin in allen zehn Reihen.
@@ -156,7 +156,7 @@ mindestens (2N − L)/N der Fahrzeuge (je Schritt fahren höchstens L − N Fahr
 
 * **Nur ein Ring**, parallele Aktualisierung, eine Spur: Ein- und Ausfahrten, andere Reihenfolgen, Zweispurmodelle und Anfahrverzögerung (Slow-to-Start) sind andere Modelle und nicht gemessen.
 * **v_max** ist in den eingefrorenen Messungen 5; für v_max = 1 gibt es die exakte Rechnung und die Formel, andere Werte nur live in Experiment 2.
-* **Zufalls-Seed-Mengen:** zwei (bei L = 400 nur eine); die Lage des Maximums ist nur auf ± Raster/2 ausgewiesen.
+* **Zufalls-Seed-Mengen:** zwei beim Fundamentaldiagramm bei L = 1200, bei der Ringlänge, bei der Staudichte und bei der Tabelle für p = 0; nur eine bei L = 400, beim Raster 0,005, bei der Tabelle zum Anfangszustand und bei v_max = 1; die Lage des Maximums ist nur auf ± Raster/2 ausgewiesen.
 * **Einschwingzeit am Maximum** bei p ≤ 0,05 ist nicht gesondert geprüft; der Block-Start ist nicht verglichen.
 * **Zähleinheit der Staulänge:** q ist ein Maximum über alle Staus; der Vergleich über L sagt nichts über die Staugröße eines einzelnen Staus.
 * **Absolutaussagen** („hält nie an“, „Einschwingzeit höchstens min(N, L − N) − 1“) gelten für die gezählten Fälle (Aufzählung bis L = 14, Zählgrund für N > L/2), nicht als Beweis für alle L.
@@ -175,7 +175,7 @@ mindestens (2N − L)/N der Fahrzeuge (je Schritt fahren höchstens L − N Fahr
 * **Experimente, Presets, Oberfläche:** `tests/test_experimente.py` (22 Tests), `tests/test_presets.py` (17 Tests: jedes Preset zeigt, was sein Name sagt), `tests/test_app.py` (7 Tests: Rauchtest, Live-Knöpfe, Auswahlfelder an den Enden), `tests/test_layout.py` (17 Tests),
   `tests/test_footer.py` (2 Tests), `tests/test_runtime_imports.py` (1 Test), `tests/test_modul_frisch.py` (15 Tests), `tests/test_rng.py` (5 Tests: SplitMix64 gegen Referenzwerte und die skalare Vorlage).
 
-Zufallszahlen laufen nur als Band; es gibt keine Laufzeit-Tests. Nicht getestet: das Verhalten auf Streamlit Cloud (nicht deployed), die Darstellung im Browser (nur AppTest), die Cloud-Rechenzeiten der Live-Knöpfe und die Aussagen über Zahlen, die die README nicht nennt.
+Zufallszahlen laufen nur als Band; es gibt keine Laufzeit-Tests. Nicht getestet: das Verhalten auf Streamlit Cloud (deployt, aber nur der Start geprüft), die Darstellung im Browser (nur AppTest), die Cloud-Rechenzeiten der Live-Knöpfe und die Aussagen über Zahlen, die die README nicht nennt.
 
 ## Dateistruktur
 
