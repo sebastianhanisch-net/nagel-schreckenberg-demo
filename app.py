@@ -90,13 +90,13 @@ Direkt darunter erklärt der Expander **💬 In einfachen Worten** das Thema ohn
 """
 )
 
-# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/stau-aus-dem-nichts-erklaert.json, nicht von Hand ändern)
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/zufallsbremsung-stau-erklaert.json, nicht von Hand ändern)
 with st.expander("💬 In einfachen Worten"):
     st.markdown(
         """
 Auf einer Kreisstraße aus lauter gleich langen Abschnitten beschleunigt jedes Auto Schritt für Schritt bis zur erlaubten Höchstgeschwindigkeit und bremst so weit ab, dass es nicht auf das Auto davor auffährt. Dazu kommt der Zufall: Ab und zu bremst ein Auto ohne Grund kurz ab, es trödelt. Dann muss das Auto dahinter abbremsen, wenn seine Lücke dadurch zu klein wird, und bei dichtem Verkehr kann sich das nach hinten fortsetzen. So kann ein Stau ohne Unfall und ohne Baustelle entstehen. Die Demo misst, wie viel Verkehr fließt und wie viele Autos stehen, und ihre Messtabellen zeigen, was davon an der Ringlänge, am Anfangszustand und an der Definition von Stau hängt. Alles ist ein Modell mit erfundenen Zahlen.
 
-[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/stau-aus-dem-nichts-erklaert.html)
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/zufallsbremsung-stau-erklaert.html)
         """
     )
 # erklaerseite:einfach:end
@@ -394,7 +394,7 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
-    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/stau-aus-dem-nichts-erklaert.json, nicht von Hand ändern)
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/zufallsbremsung-stau-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind ein Ring mit $L$ Zellen und $N$ Fahrzeugen, die Höchstgeschwindigkeit $v_{\max}$ und die Trödelwahrscheinlichkeit $p$. Gesucht sind der Fluss $J$ und der Stau-Anteil $f_0$.
@@ -412,7 +412,7 @@ with st.expander("📐 Mathematische Formulierung"):
 | $S$ | Staulänge: längste Folge hintereinander stehender Fahrzeuge, gemittelt über Momentaufnahmen |
 | $q$ | $1 - p$, Wahrscheinlichkeit, nicht zu trödeln |
 
-[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/stau-aus-dem-nichts-erklaert.html#fachleute)
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/zufallsbremsung-stau-erklaert.html#fachleute)
         """
     )
     # erklaerseite:lesehilfe:end
